@@ -36,6 +36,7 @@ The installer links skills and rules only for agent hosts whose home is already 
 - `prototype`
 - `retro` — writing rules for Cursor, Codex, and Claude Code are in `retro/writing.md`
 - `setup-workflow`
+- `board` — how to run the grill / spec / ticket board from setup-workflow, Linear and local.
 - `tdd` — module vocabulary is in `tdd/codebase-design.md`
 - `tickets-to-spec`
 - `to-spec`

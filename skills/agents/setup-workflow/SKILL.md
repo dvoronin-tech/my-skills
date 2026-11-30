@@ -50,7 +50,7 @@ Done when the user has picked one. A repo that already has the other store still
 
 Tell the user which store is configured and where glossary, specs, and tickets live.
 
-Linear: the project URL, the document titles (`Workflow`, `Glossary`, `Decisions`), and that this run added no repo files.
+Linear: the project URL, the document titles (`Workflow`, `Glossary`, `Decisions`), and that this run added no repo files. The Workflow document includes grill, spec, and tickets.
 
 Local docs: the paths written under `docs/agents/`, plus `GLOSSARY.md` and `docs/adr/`.
 

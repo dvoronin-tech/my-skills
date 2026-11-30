@@ -28,6 +28,7 @@ Done when one project is bound. Record its name, identifier, URL, and team.
 
 | Move | Prefer this status |
 | --- | --- |
+| Publish a grill | `Backlog` |
 | Publish a spec or ticket | `Todo` |
 | Start work | `In Progress` |
 | Ready for review | `In Review` |
@@ -35,21 +36,29 @@ Done when one project is bound. Record its name, identifier, URL, and team.
 | Cancel | `Canceled` |
 | Duplicate | `Duplicate` |
 
-When a preferred name is missing, ask the user which existing status fills that move. `Backlog` is not the publish status.
+When a preferred name is missing, ask the user which existing status fills that move. `Backlog` is the grill status, not the spec or ticket publish status.
 
-`list_issue_labels` for the team. Ensure these labels exist by creating each missing one with `save_issue_label` (workspace label: omit `teamId`):
+`list_issue_labels`. A label whose name already exists is reused, including one that sits in a group. Do not create a second label with the same name. Create each missing one with `save_issue_label` (workspace label: omit `teamId`):
 
-| Role | Label | Color |
-| --- | --- | --- |
-| needs-triage | `needs-triage` | `#f2c94c` |
-| needs-info | `needs-info` | `#f2994a` |
-| ready-for-agent | `ready-for-agent` | `#6fcf97` |
-| ready-for-human | `ready-for-human` | `#2f80ed` |
-| wontfix | `wontfix` | `#828282` |
+| Label | Color |
+| --- | --- |
+| `needs-triage` | `#f2c94c` |
+| `needs-info` | `#f2994a` |
+| `ready-for-agent` | `#6fcf97` |
+| `ready-for-human` | `#2f80ed` |
+| `ready-for-spec` | `#2f80ed` |
+| `wontfix` | `#828282` |
+| `grill` | `#f2c94c` |
+| `spec` | `#6fcf97` |
+| `implementation` | `#DB8B36` |
+| `Bug` | `#EB5757` |
+| `Feature` | `#BB87FC` |
+| `Improvement` | `#4EA7FC` |
+| `Chore` | `#95A2B3` |
 
-Category roles use labels already in the workspace when the name matches, otherwise these: `bug` → `Bug` (`#EB5757`), `enhancement` → `Feature` (`#BB87FC`). Create a missing category label the same way.
+Area labels are this repo's components. Do not copy another project's areas. Create one only when this repo already uses that name, or when the user names it during the draft.
 
-Done when every move has a real status name and every label above exists.
+Done when every move has a real status name and every label in the table exists.
 
 ## 4. Draft the documents
 
