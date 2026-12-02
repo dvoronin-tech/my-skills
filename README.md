@@ -45,6 +45,7 @@ The installer links skills and rules only for agent hosts whose home is already 
 `skills/codex/`:
 
 - `image-compression`
+- `setup-design`
 
 `setup-workflow` writes triage roles from `setup-workflow/triage-labels.md`. There is no separate triage skill.
 

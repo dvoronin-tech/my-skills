@@ -1,0 +1,17 @@
+/* Theme and components from https://github.com/untitleduico/react/tree/bff7606f3ce705f0ba5984f383f11f865024e1f7. */
+@import 'tailwindcss' source(none);
+@import './ui/untitled-ui/styles/theme.css';
+
+@source './ui';
+@source './mockups';
+
+@plugin 'tailwindcss-react-aria-components';
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+
+@utility transition-inherit-all {
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-timing-function: inherit;
+}
