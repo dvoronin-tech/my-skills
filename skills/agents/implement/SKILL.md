@@ -10,18 +10,13 @@ Implement one issue. A ticket is that ticket. A spec is one task: its body, not 
 
 ## 1. Resolve the store
 
-Local docs is configured when `docs/agents/issue-tracker.md` exists.
+- A Linear issue ID or URL goes directly to [linear.md](linear.md). Resolve the issue first and use the owning project's resources.
+- A local path goes to [local.md](local.md) when `docs/agents/issue-tracker.md` exists.
+- For an unqualified reference, use the local tracker if configured and look for Linear matches as described in [linear.md](linear.md). If both stores match, ask which to use with AskQuestion. Options: Linear, Local docs. If neither matches, report the lookup failure. Suggest `/setup-workflow` only when no store is configured.
 
-Linear is configured when the Linear project named after this repo's directory has a document titled `Workflow`. `list_teams`, then `list_projects`, then `list_documents` with that project's id. Read each tool schema before calling. A failed or unauthenticated call means Linear is unavailable.
+For Linear, complete the project context step in [linear.md](linear.md) before starting implementation.
 
-| What you found | Do |
-| --- | --- |
-| Local file only | Read [local.md](local.md) and follow it. |
-| `Workflow` only | Read [linear.md](linear.md) and follow it. |
-| Both | Ask which store with AskQuestion. Options: Linear, Local docs. Then follow that file. |
-| Neither | Stop. Tell the user to run `/setup-workflow`. |
-
-Done when the reference is loaded and classified as a spec or a ticket.
+Done when the reference is loaded and classified as a spec or a ticket and, for Linear, the project context is loaded.
 
 ## 2. Confirm a spec
 
@@ -41,11 +36,11 @@ Done when the work item is one issue and, for a spec, the user has accepted it.
 
 Implement the work described in that issue.
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams. The store is already chosen.
+Call the Skill tool with "tdd" where possible, at pre-agreed seams. The store is already chosen. For Linear, pass the resolved project ID and all three loaded project documents.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "code-review" to review the work. The spec source is this issue.
+Once done, call the Skill tool with "code-review" to review the work. The spec source is this issue. For Linear, pass its issue ID and the same project context.
 
 ## 4. Close out
 
