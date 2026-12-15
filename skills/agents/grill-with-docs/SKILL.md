@@ -5,3 +5,5 @@ disable-model-invocation: true
 ---
 
 Call the Skill tool twice, for "grill-me" and "domain-modeling".
+
+Use grill-me's round format: each ❓ numbered question is followed immediately by its 💡 recommended answer, with a Markdown horizontal rule between pairs.

@@ -7,18 +7,18 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-Format a round like so:
+Keep each question and its recommended answer together. Start the question with ❓ and a bold number and title, followed by a short question. Put the recommendation immediately below it on its own paragraph, starting with 💡 and a bold answer. Separate pairs with a Markdown horizontal rule. Use this format:
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+```markdown
+❓ **Q1 · <Title>.** <Question>
 
-➡️ <your recommended answer>
+💡 **Yes.** <Brief reason>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2 · <Title>.** <Question>
 
-➡️ <your recommended answer>
+💡 **Yes.** <Brief reason>
 ```
 
 Word each question so "yes" accepts your recommended answer.
