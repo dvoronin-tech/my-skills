@@ -27,6 +27,7 @@ The installer links skills and rules only for agent hosts whose home is already 
 `skills/agents/`:
 
 - `code-review`
+- `design-taste-frontend` — [Taste Skill 2.5.1](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0), for frontend design and review. Browser checks require Node.js 22+ and Chrome, Edge, or Chromium.
 - `domain-modeling`
 - `grill-me` — the interview. `/grill-with-docs` calls it together with `domain-modeling`
 - `grill-with-docs`
