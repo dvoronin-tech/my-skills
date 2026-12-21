@@ -3,18 +3,18 @@
 Personal agent skills for Cursor and Codex. Engineering skills descend from
 [Matt Pocock's collection](https://github.com/mattpocock/skills).
 
-The installer links skills and rules only for agent hosts whose home is already a directory. It prints each host it finds. When a known home is absent, it prints that the host was skipped.
+The installer installs skills and rules only for agent hosts whose home is already a directory. It prints each host it finds. When a known home is absent, it prints that the host was skipped.
 
 - `cursor` — `~/.cursor`
 - `codex` — `$CODEX_HOME`, or `~/.codex` when `CODEX_HOME` is unset
 - `claude` — `~/.claude`
 
-`~/.agents` is the shared skill home. The installer creates it when shared skills are installed. Host homes are used only when they already exist.
+`~/.agents/skills` is the user skill directory. The installer creates it when it installs skills. Codex loads both skill groups from this directory. The installer adds the Codex-specific group only when it detects Codex.
 
 | Repository path | Installed path | Hosts |
 | --- | --- | --- |
 | `skills/agents/<name>` | `~/.agents/skills/<name>` | Cursor or Codex |
-| `skills/codex/<name>` | `$CODEX_HOME/skills/<name>` (`~/.codex/skills/<name>` by default) | Codex |
+| `skills/codex/<name>` | `~/.agents/skills/<name>` | Codex |
 | `rules/AGENTS.md` | `~/.cursor/AGENTS.md` | Cursor |
 | `rules/cursor/*.mdc` | `~/.cursor/rules/<filename>` | Cursor |
 | `rules/AGENTS.md` | `$CODEX_HOME/AGENTS.md` (`~/.codex/AGENTS.md` by default) | Codex |
@@ -63,7 +63,7 @@ cd my-skills
 python3 install.py
 ```
 
-By default, each installed skill folder and rule file is a symlink to this checkout. Keep the checkout on disk. Edit skills and rules here, commit, and push to save your changes. Running the installer again keeps links that already point to this checkout.
+On Windows, the installer copies skill folders and rule files by default. On other platforms it creates symlinks to this checkout. Keep the checkout on disk if you use links. Edit skills and rules here, commit, and push to save your changes. Running the installer again keeps links that already point to this checkout.
 
 If an existing skill or rule would be replaced, the installer stops before making any change. To keep those versions in dated backup folders and install this collection:
 
@@ -73,7 +73,7 @@ python3 install.py --replace
 
 Skill backups are stored beside the relevant `skills/` folder, as `skills-backup-<date-and-time>/<skill-name>`. Rule backups use that same timestamp. Cursor's `AGENTS.md` and `*.mdc` files go to `~/.cursor/rules-backup-<date-and-time>/`. Codex's `AGENTS.md` goes to `$CODEX_HOME/rules-backup-<date-and-time>/`. Claude's `CLAUDE.md` goes to `~/.claude/rules-backup-<date-and-time>/`. Backups are local and are not pushed to GitHub.
 
-On Windows, use `python install.py --copy` if symlinks are unavailable. WSL can use the normal commands above. `--copy` copies skill folders and rule files. Copy installations need `--copy --replace` again after pulling updates.
+On Windows, run `python install.py`. If you installed a previous version, check `$CODEX_HOME/skills` (usually `~/.codex/skills`) for older copies of the Codex-specific skills. Remove those old entries if they appear alongside the new ones. Use `--copy` on other platforms to opt into copies.
 
 ## Image compression
 
@@ -90,4 +90,4 @@ git pull --ff-only
 python3 install.py
 ```
 
-Existing symlinks see edited files immediately. Rerunning the installer also links newly added skills and rules. Use `--copy --replace` instead for copy installations.
+Existing symlinks see edited files immediately. Rerunning the installer also links newly added skills and rules. For copy installations, use `python install.py --replace` on Windows or `python3 install.py --copy --replace` on other platforms.

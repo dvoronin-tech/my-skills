@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install this repository's skills and rules using links, or copies with --copy."""
+"""Install this repository's skills and rules. Windows uses copies by default."""
 
 import argparse
 from datetime import datetime
@@ -46,9 +46,10 @@ def main():
     )
     parser.add_argument(
         "--copy", action="store_true",
-        help="Copy folders and files instead of linking them (for Windows without symlink access).",
+        help="Copy folders and files instead of linking them (the default on Windows).",
     )
     args = parser.parse_args()
+    copy = args.copy or os.name == "nt"
     repo = Path(__file__).resolve().parent
     home = Path.home()
     codex_home = Path(os.environ.get("CODEX_HOME", str(home / ".codex"))).expanduser()
@@ -84,16 +85,15 @@ def main():
             return
         plan.append((kind, source, target))
 
+    target_root = home / ".agents" / "skills"
     if "cursor" in present_names or "codex" in present_names:
         source_root = repo / "skills" / "agents"
-        target_root = home / ".agents" / "skills"
         for manifest in sorted(source_root.glob("*/SKILL.md")):
             source = manifest.parent
             consider("skill", source, target_root / source.name)
 
     if "codex" in present_names:
         source_root = repo / "skills" / "codex"
-        target_root = codex_home / "skills"
         for manifest in sorted(source_root.glob("*/SKILL.md")):
             source = manifest.parent
             consider("skill", source, target_root / source.name)
@@ -130,19 +130,19 @@ def main():
             target.rename(backup)
             backups.add(backup.parent)
         try:
-            place(source, target, args.copy, kind == "skill")
+            place(source, target, copy, kind == "skill")
         except (OSError, NotImplementedError) as error:
             remove_installed(target)
             if backup is not None:
                 backup.rename(target)
             print(f"Could not install {target}: {error}", file=sys.stderr)
-            if not args.copy:
+            if not copy:
                 print("If symlinks are unavailable, run again with --copy.", file=sys.stderr)
             return 1
 
     skill_count = sum(1 for kind, _, _ in plan if kind == "skill")
     rule_count = sum(1 for kind, _, _ in plan if kind == "rule")
-    method = "copied" if args.copy else "linked"
+    method = "copied" if copy else "linked"
     print(
         f"Installed {skill_count} skills and {rule_count} rule files ({method}). "
         "Existing correct links were kept."
