@@ -90,6 +90,10 @@ A list of testing decisions that were made. Include:
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 - The accepted test seams
 
+## Ручное тестирование
+
+Include manual test cases alongside the automated checks in Testing Decisions. Cover the main user journeys and relevant edge or failure cases. For each case, give the starting conditions and sample data, numbered actions with concrete inputs, and the observable result that tells the user whether it passed. Use the product's normal interface so the user can run each case without inspecting code, logs, or the database. If a requirement has no user-visible effect, cover it in Testing Decisions and state the limit of manual verification here.
+
 ## Out of Scope
 
 A description of the things that are out of scope for this spec.
